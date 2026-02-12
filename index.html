@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Marketplace | Solana Meme Coin Trading</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <img src="logo.png" alt="Meme Marketplace" class="logo-icon">
+                <span class="logo-text">Meme Marketplace</span>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="marketplace">Marketplace</button>
+                <button class="nav-btn" data-view="my-listings">My Listings</button>
+                <button class="nav-btn" data-view="create">Create Listing</button>
+            </nav>
+            <div class="wallet-section">
+                <button class="connect-wallet" id="connectWallet">
+                    <span class="wallet-text">Connect Wallet</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-value" id="totalListings">47</span>
+                    <span class="stat-label">Active Listings</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="totalVolume">$2.4M</span>
+                    <span class="stat-label">24h Volume</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="totalTrades">1,247</span>
+                    <span class="stat-label">Total Trades</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="uniqueCoins">89</span>
+                    <span class="stat-label">Unique Tokens</span>
+                </div>
+            </div>
+
+            <!-- Marketplace View -->
+            <section class="view active" id="marketplace-view">
+                <div class="view-header">
+                    <h1>Live Listings</h1>
+                    <div class="filters">
+                        <select id="filterCoin" class="filter-select">
+                            <option value="all">All Tokens</option>
+                            <option value="BONK">BONK</option>
+                            <option value="WIF">WIF</option>
+                            <option value="POPCAT">POPCAT</option>
+                            <option value="MEW">MEW</option>
+                            <option value="BOME">BOME</option>
+                            <option value="SLERF">SLERF</option>
+                        </select>
+                        <select id="filterAccepts" class="filter-select">
+                            <option value="all">Accepts Any</option>
+                            <option value="USDC">USDC Only</option>
+                            <option value="SOL">SOL Only</option>
+                            <option value="meme">Meme Tokens Only</option>
+                        </select>
+                        <input type="text" id="searchListings" class="search-input" placeholder="Search listings...">
+                    </div>
+                </div>
+                <div class="listings-grid" id="listingsGrid">
+                    <!-- Listings will be injected here -->
+                </div>
+            </section>
+
+            <!-- My Listings View -->
+            <section class="view" id="my-listings-view">
+                <div class="view-header">
+                    <h1>My Listings</h1>
+                </div>
+                <div class="my-listings-container" id="myListingsContainer">
+                    <div class="empty-state">
+                        <p>You haven't created any listings yet</p>
+                        <button class="btn-primary" onclick="switchView('create')">Create Your First Listing</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Create Listing View -->
+            <section class="view" id="create-view">
+                <div class="view-header">
+                    <h1>Create New Listing</h1>
+                </div>
+                <form class="create-form" id="createListingForm">
+                    <div class="form-section">
+                        <h3>What are you offering?</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Token</label>
+                                <select id="offerCoin" required>
+                                    <option value="">Select token...</option>
+                                    <option value="BONK">BONK</option>
+                                    <option value="WIF">WIF</option>
+                                    <option value="POPCAT">POPCAT</option>
+                                    <option value="MEW">MEW</option>
+                                    <option value="BOME">BOME</option>
+                                    <option value="SLERF">SLERF</option>
+                                    <option value="MYRO">MYRO</option>
+                                    <option value="WEN">WEN</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount</label>
+                                <input type="text" id="offerAmount" placeholder="e.g., 30,000,000" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swap-indicator">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12l7 7 7-7"/>
+                        </svg>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>What do you want?</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Accepting</label>
+                                <select id="wantCoin" required>
+                                    <option value="">Select what you'll accept...</option>
+                                    <option value="USDC">USDC</option>
+                                    <option value="SOL">SOL</option>
+                                    <option value="ANY_MEME">Any Meme Token</option>
+                                    <option value="BONK">BONK</option>
+                                    <option value="WIF">WIF</option>
+                                    <option value="POPCAT">POPCAT</option>
+                                    <option value="MEW">MEW</option>
+                                    <option value="BOME">BOME</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Minimum Amount (optional)</label>
+                                <input type="text" id="wantAmount" placeholder="e.g., 500 or leave blank">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Listing Details</h3>
+                        <div class="form-group">
+                            <label>Description (optional)</label>
+                            <textarea id="listingDescription" placeholder="Any details about your listing..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry</label>
+                                <select id="listingExpiry">
+                                    <option value="24h">24 Hours</option>
+                                    <option value="48h">48 Hours</option>
+                                    <option value="7d" selected>7 Days</option>
+                                    <option value="30d">30 Days</option>
+                                </select>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" id="allowPartial" checked>
+                                    Allow partial fills
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-large">
+                        Create Listing
+                    </button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Trade Modal -->
+        <div class="modal-overlay" id="tradeModal">
+            <div class="modal">
+                <button class="modal-close" onclick="closeTradeModal()">&times;</button>
+                <div class="modal-header">
+                    <h2>Make an Offer</h2>
+                </div>
+                <div class="modal-content" id="tradeModalContent">
+                    <!-- Content injected dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
